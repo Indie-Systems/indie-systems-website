@@ -47,14 +47,10 @@
 
     /* Hero */
     .hero { background: var(--mint); padding: 96px 0 0; }
-    .eyebrow { font-family: var(--mono); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-dark); }
-    .rule { width: 96px; height: 5px; background: var(--green); margin: 18px 0 24px; }
     .hero h1 { font-size: clamp(42px, 6.4vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -1.5px; max-width: 900px; }
     .hero .tag { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; color: var(--green); margin-top: 18px; }
     .hero .lede { font-size: 20px; max-width: 760px; margin-top: 28px; }
     .hero .lede + .lede { margin-top: 14px; }
-    .hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .pill { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; color: var(--green-dark); background: var(--mint-pale); border: 1px solid var(--line-strong); padding: 6px 14px; border-radius: 18px; }
     .gradient-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #9ab0a9 0%, var(--green-bright) 50%, var(--green) 100%); margin-top: 72px; }
     .spectrum { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 12px; padding: 14px 0 56px; }
     .spectrum div { background: var(--mint-pale); border: 1px solid var(--line-strong); border-radius: 10px; padding: 14px 16px; text-align: center; font-weight: 600; color: var(--line-strong); font-size: 16px; }
@@ -106,8 +102,6 @@
     .devices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .devices span { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; font-size: 16px; }
 
-    .person h3 { color: var(--ink); }
-    .ondeck { margin-top: 18px; font-size: 16px; color: var(--muted); }
 
 
     /* Contact */
@@ -143,15 +137,10 @@
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Indie Systems · Shadow</p>
-      <div class="rule"></div>
       <h1>Build independence on your own terms.</h1>
       <p class="tag">A voice-first coach for everyday living skills.</p>
       <p class="lede">Indie Systems builds systems that help neurodivergent people master independent living skills themselves.</p>
       <p class="lede">Our first product, <b>Shadow</b>, helps people with <b>Executive Function Deficit (EFD)</b>, common with autism and ADHD, learn, start and keep up the daily routines that add up to living on their own. Then it steps back.</p>
-      <div class="meta">
-        <span class="pill">A project of Tensor7</span>
-      </div>
       <div class="gradient-bar" aria-hidden="true"></div>
       <div class="spectrum" aria-label="Where Shadow sits: habilitation, after diagnosis and treatment">
         <div>Diagnostic tools</div>
@@ -269,38 +258,6 @@
       <p class="kicker">By whom</p>
       <h2>Lived experience meets production systems.</h2>
       <p class="intro">Indie Systems is a project of <a href="https://www.tensor7.ai/">Tensor7</a>, and incubated by experts in Neuropsychology, AI, Distributed Systems, and Hardware.</p>
-      <div class="grid g3">
-        <div class="card person">
-          <p class="label">Founder · System Architect</p>
-          <h3>John Mayerhofer</h3>
-          <p>Father of a child with autism and Executive Function Deficit. Three-time founder (VoiceIndigo, myway Learning, Tensor7); BroadVision, SAP Labs, Lightbend.</p>
-        </div>
-        <div class="card person">
-          <p class="label">Neuropsychology Domain Advisor</p>
-          <h3>Dr. Nancy Perry</h3>
-          <p>Berkeley clinical neuropsychologist; 15 years as clinical director of a residential program for autistic adults. Author of <i>Adults on the Autism Spectrum Leave the Nest</i>.</p>
-        </div>
-        <div class="card person">
-          <p class="label">Hardware Domain Advisor</p>
-          <h3>Bing Knight</h3>
-          <p>20 years in hardware, robotics and commercializing emerging technology at Apple, Synapse and Nest.</p>
-        </div>
-        <div class="card person">
-          <p class="label">System Architect</p>
-          <h3>Michael Read</h3>
-          <p>Agentic AI, distributed and event-driven systems. Takes Java, Scala, Python and Akka systems from proof of concept to production.</p>
-        </div>
-        <div class="card person">
-          <p class="label">ML Ops</p>
-          <h3>Kyle Burroughs</h3>
-          <p>Agent-driven workflows, model fine-tuning, prompt and system design, and infrastructure that runs unattended.</p>
-        </div>
-        <div class="card person" style="background: var(--mint-pale);">
-          <p class="label">We're growing</p>
-          <h3>Advisors wanted</h3>
-          <p>We are building a community of domain experts and a paid advisory panel of neurodivergent adults.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -316,7 +273,7 @@
           <a class="email" href="mailto:info@tensor7.ai?subject=Indie%20Systems">info@Tensor7.AI</a>
         </div>
         <div class="side">
-          <p>Indie Systems, the Indie Shadow, and the Indie Spirits are projects of Tensor7.</p>
+          <p>Indie Systems, the Indie Shadow, and the Indie Spirit are projects of Tensor7.</p>
           <p>Email: <a href="mailto:info@tensor7.ai">info@Tensor7.AI</a></p>
           <p>Web: <a href="https://www.tensor7.ai/">www.tensor7.ai</a></p>
         </div>
@@ -329,7 +286,6 @@
 <footer>
   <div class="wrap">
     <span>&copy; <span id="year">2026</span> Tensor7 LLC · Indie Systems</span>
-    <span>Placeholder site · details will change</span>
   </div>
 </footer>
 
