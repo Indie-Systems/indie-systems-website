@@ -52,6 +52,7 @@
     .hero h1 { font-size: clamp(42px, 6.4vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -1.5px; max-width: 900px; }
     .hero .tag { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; color: var(--green); margin-top: 18px; }
     .hero .lede { font-size: 20px; max-width: 760px; margin-top: 28px; }
+    .hero .lede + .lede { margin-top: 14px; }
     .hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .pill { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; color: var(--green-dark); background: var(--mint-pale); border: 1px solid var(--line-strong); padding: 6px 14px; border-radius: 18px; }
     .gradient-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #9ab0a9 0%, var(--green-bright) 50%, var(--green) 100%); margin-top: 72px; }
@@ -108,10 +109,6 @@
     .person h3 { color: var(--ink); }
     .ondeck { margin-top: 18px; font-size: 16px; color: var(--muted); }
 
-    .status-list { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 760px) { .status-list { grid-template-columns: 1fr; } }
-    .status-list ul { margin: 8px 0 0 20px; font-size: 16px; }
-    .status-list li { margin-bottom: 4px; }
 
     /* Contact */
     .contact { background: var(--mint); padding: 88px 0; }
@@ -136,7 +133,6 @@
       <a href="#who">For whom</a>
       <a href="#how">How</a>
       <a href="#team">Team</a>
-      <a href="#status">Status</a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -151,10 +147,10 @@
       <div class="rule"></div>
       <h1>Build independence on your own terms.</h1>
       <p class="tag">A voice-first coach for everyday living skills.</p>
-      <p class="lede">Indie Systems builds systems that help neurodivergent people master independent living skills themselves. Our first product, <b>Shadow</b>, helps people with <b>Executive Function Deficit</b> (common with autism and ADHD) learn, start and keep up the daily routines that add up to living on their own. Then it steps back.</p>
+      <p class="lede">Indie Systems builds systems that help neurodivergent people master independent living skills themselves.</p>
+      <p class="lede">Our first product, <b>Shadow</b>, helps people with <b>Executive Function Deficit (EFD)</b>, common with autism and ADHD, learn, start and keep up the daily routines that add up to living on their own. Then it steps back.</p>
       <div class="meta">
         <span class="pill">A project of Tensor7</span>
-        <span class="pill">Early stage · in design</span>
       </div>
       <div class="gradient-bar" aria-hidden="true"></div>
       <div class="spectrum" aria-label="Where Shadow sits: habilitation, after diagnosis and treatment">
@@ -197,8 +193,9 @@
       <div class="rows">
         <div class="row"><span class="n">01</span><span class="t">Dignity and agency</span><p>A lack of independence feeds helplessness, anxiety and depression, which make Executive Function Deficit worse. Learners need to own their goals and pursue them themselves.</p></div>
         <div class="row"><span class="n">02</span><span class="t">Productivity</span><p>Everyday skills come before work. Reliable routines make jobs, school and living on one's own possible.</p></div>
-        <div class="row"><span class="n">03</span><span class="t">Staffing shortages</span><p>Most support providers are turning people away for lack of staff (ANCOR, 2026). Shadow helps existing staff and families go further between visits.</p></div>
-        <div class="row"><span class="n">04</span><span class="t">Cost to society</span><p>Executive Function Deficit carries large costs for families, employers and public programs: several hundred billion dollars a year in the U.S. for ADHD and autism alone.</p></div>
+        <div class="row"><span class="n">03</span><span class="t">Staffing shortages</span><p>In a 2026 ANCOR survey of 524 provider organizations, 85% reported moderate or severe direct-support staffing challenges, 55% turned away referrals and 29% discontinued services. Shadow helps existing staff and families go further between visits.</p></div>
+        <div class="row"><span class="n">04</span><span class="t">Cost to society</span><p>Executive Function Deficit carries large costs for families, employers and public programs: several hundred billion dollars a year in the U.S. for ADHD and autism alone, with upper-bound scenarios near $1 trillion, about 3% of U.S. GDP.</p></div>
+        <div class="row"><span class="n">05</span><span class="t">Incarceration</span><p>There is a highly disproportionate number of people who suffer from EFD in our penal system. What if we could help them before they end up there?</p></div>
       </div>
     </div>
   </section>
@@ -207,7 +204,7 @@
   <section class="block" id="who">
     <div class="wrap">
       <p class="kicker">For whom</p>
-      <h2>The Learner first, then their care team.</h2>
+      <h2>Learners and their Care Team.</h2>
       <div class="grid g4">
         <div class="card primary">
           <p class="label">Primary</p>
@@ -259,9 +256,9 @@
         </ul>
       </div>
       <div class="devices" aria-label="Devices">
-        <span><b>Stationary</b> home device · first</span>
-        <span><b>Wearable</b> (glasses, pendant) · goes along</span>
-        <span><b>Mobile robot</b> · later</span>
+        <span><b>Stationary</b> home device · early releases</span>
+        <span><b>Wearable</b> (glasses, pendant) · goes where you go</span>
+        <span><b>Mobile robot</b> · goes where you go</span>
       </div>
     </div>
   </section>
@@ -271,7 +268,7 @@
     <div class="wrap">
       <p class="kicker">By whom</p>
       <h2>Lived experience meets production systems.</h2>
-      <p class="intro">Indie Systems is a project of <a href="https://www.tensor7.ai/">Tensor7</a>, a boutique agentic AI consultancy focused on distributed systems engineering and enterprise AI implementation.</p>
+      <p class="intro">Indie Systems is a project of <a href="https://www.tensor7.ai/">Tensor7</a>, and incubated by experts in Neuropsychology, AI, Distributed Systems, and Hardware.</p>
       <div class="grid g3">
         <div class="card person">
           <p class="label">Founder · System Architect</p>
@@ -307,29 +304,6 @@
     </div>
   </section>
 
-  <!-- Status -->
-  <section class="block alt" id="status">
-    <div class="wrap">
-      <p class="kicker">When · where we are</p>
-      <h2>Early, and honest about it.</h2>
-      <p class="intro">We have a product specification, a draft catalog of goals, skills and habits built from clinical sources, and a qualified team. Nothing has been trialed or measured yet. Next is a first live trial with 12 Learners and their caregivers.</p>
-      <div class="status-list">
-        <div class="card">
-          <h3>First skills</h3>
-          <p>Getting enough sleep, dressing for the weather, and staying healthy after a bath or shower.</p>
-        </div>
-        <div class="card">
-          <h3>How you can help</h3>
-          <ul>
-            <li>Families and Learners for co-design</li>
-            <li>Clinicians, Skills Instructors and providers as advisors</li>
-            <li>Device makers and technology partners</li>
-            <li>Funders and payers</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Contact -->
   <section class="contact" id="contact">
@@ -342,7 +316,7 @@
           <a class="email" href="mailto:info@tensor7.ai?subject=Indie%20Systems">info@Tensor7.AI</a>
         </div>
         <div class="side">
-          <p><b>Indie Systems</b> is a project of <b>Tensor7 LLC</b>.</p>
+          <p>Indie Systems, the Indie Shadow, and the Indie Spirits are projects of Tensor7.</p>
           <p>Email: <a href="mailto:info@tensor7.ai">info@Tensor7.AI</a></p>
           <p>Web: <a href="https://www.tensor7.ai/">www.tensor7.ai</a></p>
         </div>
