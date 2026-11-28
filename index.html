@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indie Systems · Shadow</title>
+  <meta name="description" content="Indie Systems is building Shadow, a voice-first coach that helps people with Executive Function Deficit learn and sustain everyday living skills, then steps back as skill grows. A project of Tensor7.">
+  <meta property="og:title" content="Indie Systems · Shadow">
+  <meta property="og:description" content="Build independence on your own terms. A voice-first coach for people with Executive Function Deficit. A project of Tensor7.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a7a63'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EIS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f2420;
+      --muted: #4b635d;
+      --green: #0a7a63;
+      --green-dark: #0b5e4c;
+      --green-bright: #26b08f;
+      --mint: #c9efdd;
+      --mint-soft: #d8f4ea;
+      --mint-pale: #f2fbf7;
+      --line: #c9e6da;
+      --line-strong: #9fd9c0;
+      --grey-soft: #f1f5f3;
+      --sans: "IBM Plex Sans", Arial, sans-serif;
+      --mono: "IBM Plex Mono", "Courier New", monospace;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: #fff; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: var(--green); }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+    /* Nav */
+    header.nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--mono); font-size: 15px; letter-spacing: 2px; color: var(--green-dark); text-decoration: none; font-weight: 500; }
+    nav a { font-size: 15px; color: var(--muted); text-decoration: none; margin-left: 22px; }
+    nav a:hover { color: var(--green); }
+    nav a.cta { color: #fff; background: var(--green); padding: 7px 16px; border-radius: 20px; }
+    nav a.cta:hover { color: #fff; background: var(--green-dark); }
+    @media (max-width: 760px) { nav a:not(.cta) { display: none; } }
+
+    /* Hero */
+    .hero { background: var(--mint); padding: 96px 0 0; }
+    .eyebrow { font-family: var(--mono); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-dark); }
+    .rule { width: 96px; height: 5px; background: var(--green); margin: 18px 0 24px; }
+    .hero h1 { font-size: clamp(42px, 6.4vw, 76px); font-weight: 500; line-height: 1.06; letter-spacing: -1.5px; max-width: 900px; }
+    .hero .tag { font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; color: var(--green); margin-top: 18px; }
+    .hero .lede { font-size: 20px; max-width: 760px; margin-top: 28px; }
+    .hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .pill { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; color: var(--green-dark); background: var(--mint-pale); border: 1px solid var(--line-strong); padding: 6px 14px; border-radius: 18px; }
+    .gradient-bar { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #9ab0a9 0%, var(--green-bright) 50%, var(--green) 100%); margin-top: 72px; }
+    .spectrum { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 12px; padding: 14px 0 56px; }
+    .spectrum div { background: var(--mint-pale); border: 1px solid var(--line-strong); border-radius: 10px; padding: 14px 16px; text-align: center; font-weight: 600; color: var(--line-strong); font-size: 16px; }
+    .spectrum div.on { color: var(--ink); border-color: var(--green); box-shadow: 0 4px 12px #0a7a6333; }
+    .spectrum small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+    .spectrum div:not(.on) small { color: var(--line-strong); }
+    @media (max-width: 640px) { .spectrum { grid-template-columns: 1fr; } }
+
+    /* Sections */
+    section.block { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    section.block.alt { background: var(--grey-soft); }
+    .kicker { font-family: var(--mono); font-size: 14px; letter-spacing: 1px; color: var(--green); text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 500; line-height: 1.12; letter-spacing: -0.8px; margin: 10px 0 20px; max-width: 860px; }
+    .intro { font-size: 19px; max-width: 780px; color: var(--ink); }
+    .grid { display: grid; gap: 16px; margin-top: 36px; }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g5 { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 960px) { .g4, .g5 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 760px) { .g3, .g4, .g5 { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; padding: 22px 24px; }
+    .card h3 { font-size: 20px; font-weight: 600; color: var(--green); margin-bottom: 6px; }
+    .card p { font-size: 16px; }
+    .card .label { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .card.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .card.primary h3, .card.primary .label { color: #eafbf4; }
+    .card.soft { background: var(--mint-soft); border-color: var(--green); }
+    .card .num { font-family: var(--mono); font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+
+    /* Why list */
+    .rows { margin-top: 36px; display: flex; flex-direction: column; gap: 10px; }
+    .row { display: grid; grid-template-columns: 48px 280px 1fr; gap: 20px; align-items: baseline; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; background: #fff; }
+    .row .n { font-family: var(--mono); font-size: 15px; color: var(--muted); }
+    .row .t { font-weight: 600; font-size: 19px; }
+    .row p { font-size: 16px; }
+    @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+
+    .stat { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-top: 28px; padding: 20px 24px; background: var(--mint-pale); border-left: 5px solid var(--green); border-radius: 6px; }
+    .stat b { font-size: 36px; font-weight: 600; color: var(--green); }
+    .stat span { font-size: 16px; color: var(--muted); max-width: 640px; }
+
+    .trust { margin-top: 20px; border: 1px dashed var(--green); border-radius: 12px; padding: 20px 24px; background: #fff; }
+    .trust .kicker { margin-bottom: 12px; }
+    .trust ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .trust li b { display: block; font-size: 17px; }
+    .trust li { font-size: 15px; color: var(--muted); }
+    @media (max-width: 760px) { .trust ul { grid-template-columns: 1fr; } }
+
+    .devices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .devices span { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; font-size: 16px; }
+
+    .person h3 { color: var(--ink); }
+    .ondeck { margin-top: 18px; font-size: 16px; color: var(--muted); }
+
+    .status-list { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .status-list { grid-template-columns: 1fr; } }
+    .status-list ul { margin: 8px 0 0 20px; font-size: 16px; }
+    .status-list li { margin-bottom: 4px; }
+
+    /* Contact */
+    .contact { background: var(--mint); padding: 88px 0; }
+    .contact .box { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+    @media (max-width: 760px) { .contact .box { grid-template-columns: 1fr; } }
+    .contact .email { display: inline-block; margin-top: 18px; font-size: 26px; font-weight: 500; color: var(--green-dark); text-decoration: none; border-bottom: 2px solid var(--green); }
+    .contact .side { background: var(--mint-pale); border: 1px solid var(--line-strong); border-radius: 12px; padding: 24px; font-size: 16px; }
+    .contact .side p + p { margin-top: 10px; }
+
+    footer { padding: 28px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">INDIE SYSTEMS</a>
+    <nav>
+      <a href="#what">What</a>
+      <a href="#why">Why</a>
+      <a href="#who">For whom</a>
+      <a href="#how">How</a>
+      <a href="#team">Team</a>
+      <a href="#status">Status</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Indie Systems · Shadow</p>
+      <div class="rule"></div>
+      <h1>Build independence on your own terms.</h1>
+      <p class="tag">A voice-first coach for everyday living skills.</p>
+      <p class="lede">Indie Systems builds systems that help neurodivergent people master independent living skills themselves. Our first product, <b>Shadow</b>, helps people with <b>Executive Function Deficit</b> (common with autism and ADHD) learn, start and keep up the daily routines that add up to living on their own. Then it steps back.</p>
+      <div class="meta">
+        <span class="pill">A project of Tensor7</span>
+        <span class="pill">Early stage · in design</span>
+      </div>
+      <div class="gradient-bar" aria-hidden="true"></div>
+      <div class="spectrum" aria-label="Where Shadow sits: habilitation, after diagnosis and treatment">
+        <div>Diagnostic tools</div>
+        <div>Treatments<small>chemical · biological · device</small></div>
+        <div class="on">Habilitation tech<small>where Shadow sits</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What -->
+  <section class="block" id="what">
+    <div class="wrap">
+      <p class="kicker">What</p>
+      <h2>Shadow is an ambient coach that goes where the Learner goes.</h2>
+      <p class="intro">The person using Shadow is the <b>Learner</b>. They talk to Shadow and it talks back: no phone to unlock, no app to remember to open. Shadow works from a catalog of goals, skills, habits and routines written with clinical experts, and moves between three modes.</p>
+      <div class="grid g3">
+        <div class="card soft">
+          <h3>Teach</h3>
+          <p>Makes a strategy explicit, with a simple rubric the Learner can check their own work against.</p>
+        </div>
+        <div class="card soft">
+          <h3>Nudge</h3>
+          <p>The least intrusive cue at the right moment, usually a question, or simply waiting.</p>
+        </div>
+        <div class="card soft">
+          <h3>Adapt and fade</h3>
+          <p>Pulls back as skill grows. Steps in to support only as a last resort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="block alt" id="why">
+    <div class="wrap">
+      <p class="kicker">Why</p>
+      <h2>Starting, sequencing and finishing tasks opens the door to independent living.</h2>
+      <p class="intro">When executive function is impaired, families and staff end up as the task starters and monitors, even when the person would rather do it alone. That costs everyone.</p>
+      <div class="rows">
+        <div class="row"><span class="n">01</span><span class="t">Dignity and agency</span><p>A lack of independence feeds helplessness, anxiety and depression, which make Executive Function Deficit worse. Learners need to own their goals and pursue them themselves.</p></div>
+        <div class="row"><span class="n">02</span><span class="t">Productivity</span><p>Everyday skills come before work. Reliable routines make jobs, school and living on one's own possible.</p></div>
+        <div class="row"><span class="n">03</span><span class="t">Staffing shortages</span><p>Most support providers are turning people away for lack of staff (ANCOR, 2026). Shadow helps existing staff and families go further between visits.</p></div>
+        <div class="row"><span class="n">04</span><span class="t">Cost to society</span><p>Executive Function Deficit carries large costs for families, employers and public programs: several hundred billion dollars a year in the U.S. for ADHD and autism alone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For whom -->
+  <section class="block" id="who">
+    <div class="wrap">
+      <p class="kicker">For whom</p>
+      <h2>The Learner first, then their care team.</h2>
+      <div class="grid g4">
+        <div class="card primary">
+          <p class="label">Primary</p>
+          <h3>Learners</h3>
+          <p>Teens and adults living with Executive Function Deficit. They choose their goals, the timing, the support and what is shared, and can pause or stop at any time.</p>
+        </div>
+        <div class="card">
+          <p class="label">Care team</p>
+          <h3>Families and caregivers</h3>
+          <p>Parents, Skills Instructors and other caregivers get fewer repeated prompts and a clear view of progress, without taking over the Learner's goals.</p>
+        </div>
+        <div class="card">
+          <p class="label">Providers</p>
+          <h3>Independent-living programs</h3>
+          <p>Practice that continues between visits, with outcomes the Learner owns. Staff remain essential.</p>
+        </div>
+        <div class="card">
+          <p class="label">Payers</p>
+          <h3>Payers and coordinators</h3>
+          <p>A person-centered plan and measured outcomes that show independence is growing.</p>
+        </div>
+      </div>
+      <div class="stat">
+        <b>8.5–10.5M</b>
+        <span>U.S. teens and adults with ADHD- or autism-associated Executive Function Deficit. Longer term: other neurodevelopmental, learning and mental health conditions.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <p class="kicker">How</p>
+      <h2>One coaching loop, built on a trust layer.</h2>
+      <p class="intro">Shadow's core is hardware-neutral software. Each moment runs through the same loop, using the skills catalog, the Learner's own goals and what Shadow has learned about this Learner.</p>
+      <div class="grid g5">
+        <div class="card"><p class="num">1</p><h3>Sense</h3><p>Turns voice, video and simple sensor inputs into timed events.</p></div>
+        <div class="card"><p class="num">2</p><h3>Estimate</h3><p>Works out where the Learner is: progress, stalls, done.</p></div>
+        <div class="card"><p class="num">3</p><h3>Decide</h3><p>Teach, nudge or support, and fade as evidence of skill grows.</p></div>
+        <div class="card"><p class="num">4</p><h3>Act</h3><p>Wait, ask, teach or nudge. Stays silent when unsure.</p></div>
+        <div class="card"><p class="num">5</p><h3>Measure</h3><p>Independent starts, prompts used, recovery after interruptions.</p></div>
+      </div>
+      <div class="trust">
+        <p class="kicker">Trust layer · applies everywhere</p>
+        <ul>
+          <li><b>Privacy and consent</b>Opt-in capture, private zones where the camera turns off, pause, export and delete.</li>
+          <li><b>Safety boundary</b>Models propose prompts; they never override stop or safety rules.</li>
+          <li><b>Offline-first</b>Core coaching runs on the device; online tools when connected.</li>
+        </ul>
+      </div>
+      <div class="devices" aria-label="Devices">
+        <span><b>Stationary</b> home device · first</span>
+        <span><b>Wearable</b> (glasses, pendant) · goes along</span>
+        <span><b>Mobile robot</b> · later</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="block" id="team">
+    <div class="wrap">
+      <p class="kicker">By whom</p>
+      <h2>Lived experience meets production systems.</h2>
+      <p class="intro">Indie Systems is a project of <a href="https://www.tensor7.ai/">Tensor7</a>, a boutique agentic AI consultancy focused on distributed systems engineering and enterprise AI implementation.</p>
+      <div class="grid g3">
+        <div class="card person">
+          <p class="label">Founder · System Architect</p>
+          <h3>John Mayerhofer</h3>
+          <p>Father of a child with autism and Executive Function Deficit. Three-time founder (VoiceIndigo, myway Learning, Tensor7); BroadVision, SAP Labs, Lightbend.</p>
+        </div>
+        <div class="card person">
+          <p class="label">Neuropsychology Domain Advisor</p>
+          <h3>Dr. Nancy Perry</h3>
+          <p>Berkeley clinical neuropsychologist; 15 years as clinical director of a residential program for autistic adults. Author of <i>Adults on the Autism Spectrum Leave the Nest</i>.</p>
+        </div>
+        <div class="card person">
+          <p class="label">Hardware Domain Advisor</p>
+          <h3>Bing Knight</h3>
+          <p>20 years in hardware, robotics and commercializing emerging technology at Apple, Synapse and Nest.</p>
+        </div>
+        <div class="card person">
+          <p class="label">System Architect</p>
+          <h3>Michael Read</h3>
+          <p>Agentic AI, distributed and event-driven systems. Takes Java, Scala, Python and Akka systems from proof of concept to production.</p>
+        </div>
+        <div class="card person">
+          <p class="label">ML Ops</p>
+          <h3>Kyle Burroughs</h3>
+          <p>Agent-driven workflows, model fine-tuning, prompt and system design, and infrastructure that runs unattended.</p>
+        </div>
+        <div class="card person" style="background: var(--mint-pale);">
+          <p class="label">We're growing</p>
+          <h3>Advisors wanted</h3>
+          <p>We are building a community of domain experts and a paid advisory panel of neurodivergent adults.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status -->
+  <section class="block alt" id="status">
+    <div class="wrap">
+      <p class="kicker">When · where we are</p>
+      <h2>Early, and honest about it.</h2>
+      <p class="intro">We have a product specification, a draft catalog of goals, skills and habits built from clinical sources, and a qualified team. Nothing has been trialed or measured yet. Next is a first live trial with 12 Learners and their caregivers.</p>
+      <div class="status-list">
+        <div class="card">
+          <h3>First skills</h3>
+          <p>Getting enough sleep, dressing for the weather, and staying healthy after a bath or shower.</p>
+        </div>
+        <div class="card">
+          <h3>How you can help</h3>
+          <ul>
+            <li>Families and Learners for co-design</li>
+            <li>Clinicians, Skills Instructors and providers as advisors</li>
+            <li>Device makers and technology partners</li>
+            <li>Funders and payers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Talk to us.</h2>
+          <p class="intro">Tell us who you are and how you'd like to be involved. We'll get right back to you.</p>
+          <a class="email" href="mailto:info@tensor7.ai?subject=Indie%20Systems">info@Tensor7.AI</a>
+        </div>
+        <div class="side">
+          <p><b>Indie Systems</b> is a project of <b>Tensor7 LLC</b>.</p>
+          <p>Email: <a href="mailto:info@tensor7.ai">info@Tensor7.AI</a></p>
+          <p>Web: <a href="https://www.tensor7.ai/">www.tensor7.ai</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Tensor7 LLC · Indie Systems</span>
+    <span>Placeholder site · details will change</span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
